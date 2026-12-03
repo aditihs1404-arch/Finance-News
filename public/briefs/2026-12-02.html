@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Markets &amp; Finance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single-edition newspaper page. Masthead, a market strip, the lead line,
+   then stories in a main column with a narrow Asia + calendar rail beside them. */
+:root {
+  --paper: #fbfbf8;
+  --ink: #16181d;
+  --ink-2: #4a4f59;
+  --rule: #d9d9d2;
+  --rule-strong: #16181d;
+  --accent: #1f3a5f;      /* deep ink blue, used for kicker labels and links */
+  --tint: #eef1f5;
+  --up: #0f7a3d;
+  --down: #b42318;
+  --hi: #b42318;
+  --mid: #a15c07;
+  --lo: #6b7280;
+  --display: "Newsreader", "Georgia", "Times New Roman", serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+    --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+  --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.mast { border-bottom: 3px double var(--rule-strong); padding-bottom: 14px; display: grid; gap: 6px; text-align: center; }
+.mast h1 { font: 700 clamp(2.4rem, 7vw, 4rem)/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.mast .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 500 0.78rem/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+/* Kicker labels */
+.kicker { font: 700 0.72rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 10px; }
+
+/* Market strip */
+.strip { display: grid; gap: 10px; }
+.tape { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.q { padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.q .n { font: 600 0.74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.q .v { font: 500 1rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.q .c { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ink-2); }
+.note { font-size: 0.8rem; color: var(--ink-2); margin: 0; }
+
+/* Lead */
+.lead { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.lead p.big { font: 600 clamp(1.4rem, 3.4vw, 2rem)/1.25 var(--display); margin: 0; text-wrap: balance; max-width: 30ch; }
+.lead ul { margin: 14px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 70ch; }
+
+/* Main grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.stories { display: flex; flex-direction: column; }
+.story { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px; min-width: 0; }
+.story:first-of-type { border-top: 0; padding-top: 0; }
+.story h3 { font: 700 clamp(1.25rem, 2.6vw, 1.5rem)/1.2 var(--display); margin: 0; text-wrap: balance; }
+.story p { margin: 0; max-width: 68ch; }
+.story .why { background: var(--tint); padding: 10px 12px; font-size: 0.95rem; }
+.story .why b { font-weight: 700; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.78rem/1 var(--data); }
+.who span { border: 1px solid var(--rule); padding: 4px 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 700 0.7rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.1em; }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tag.hi { color: var(--hi); } .tag.mid { color: var(--mid); } .tag.lo { color: var(--lo); }
+
+/* Rail */
+.rail { display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--rule); padding-left: 24px; min-width: 0; }
+@media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-strong); padding-top: 20px; } }
+.rail h2 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 4px; }
+.country { padding-block: 10px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.country:first-of-type { border-top: 0; }
+.country .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.country .row strong { font: 700 0.95rem/1.3 var(--body); }
+.country .row span { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.country p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+.cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.cal li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.cal li:first-child { border-top: 0; }
+.cal time { font: 500 0.78rem/1.35 var(--data); color: var(--accent); }
+.cal b { display: block; font-size: 0.95rem; }
+.cal span { font-size: 0.88rem; color: var(--ink-2); }
+
+/* Since this morning feed */
+.feed { display: grid; gap: 10px; border: 1px solid var(--rule-strong); padding: 14px 16px; }
+.feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.feed-head h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.stamp { font: 500 0.78rem/1.3 var(--data); color: var(--ink-2); }
+.feed ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.feed li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.feed li:first-child { border-top: 0; padding-top: 2px; }
+.feed time { font: 500 0.8rem/1.5 var(--data); color: var(--accent); }
+.feed b { display: block; font: 700 1rem/1.35 var(--body); }
+.feed p { margin: 2px 0 0; font-size: 0.93rem; color: var(--ink-2); max-width: 70ch; }
+.feed .empty { color: var(--ink-2); font-size: 0.92rem; margin: 0; }
+.feed .how { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+.feed li.new time::after { content: "NEW"; display: block; width: max-content; margin-top: 6px; padding: 3px 5px; font: 700 0.62rem/1 var(--body); letter-spacing: 0.1em; color: var(--paper); background: var(--accent); }
+.kicker .asof { font-weight: 500; letter-spacing: 0.06em; color: var(--ink-2); }
+.story .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.story .when { font: 500 0.75rem/1.3 var(--data); color: var(--ink-2); }
+.stories .written { margin: -4px 0 6px; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Earnings scorecard */
+.earn { display: grid; gap: 10px; }
+.earn h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.tbl { overflow-x: auto; border-top: 1px solid var(--rule-strong); }
+.tbl table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th { text-align: left; font: 700 0.7rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding: 10px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+.tbl td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl td.tk { font: 500 0.82rem/1.4 var(--data); white-space: nowrap; }
+.tbl td.tk b { display: block; font: 700 0.95rem/1.3 var(--body); }
+.tbl td.mv { font: 500 0.85rem/1.4 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 700 0.68rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 6px; border: 1px solid currentColor; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule-strong); padding-top: 14px; display: grid; gap: 8px; font-size: 0.82rem; color: var(--ink-2); }
+footer ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+footer li { overflow-wrap: anywhere; }
+</style>
+
+
+<div class="page">
+
+
+  <header class="mast">
+    <h1>Markets &amp; Finance</h1>
+    <div class="meta">
+      <span>Wednesday, 2 December 2026</span>
+      <span>All times Jakarta (WIB)</span>
+      <span>Morning brief covers US session of Tue 01 Dec</span>
+    </div>
+  </header>
+
+  <section class="strip" aria-labelledby="k-close">
+    <p class="kicker" id="k-close">US close · Tuesday 1 Dec</p>
+    <div class="tape">
+      <div class="q"><span class="n">Dow</span><span class="v">50,935.33</span><span class="c up">+111.60 · +0.2%</span></div>
+      <div class="q"><span class="n">S&amp;P 500</span><span class="v">7,404.20</span><span class="c up">+0.8%</span></div>
+      <div class="q"><span class="n">Nasdaq</span><span class="v">24,800.05</span><span class="c up">+1.31%</span></div>
+      <div class="q"><span class="n">10-yr yield</span><span class="v">≈5.06%</span><span class="c up">≈+0.13 pt</span></div>
+      <div class="q"><span class="n">Dollar index</span><span class="v">≈104</span><span class="c up">highest since Mar 2025</span></div>
+      <div class="q"><span class="n">Gold (spot)</span><span class="v">≈$3,600</span><span class="c down">≈−0.7%</span></div>
+      <div class="q"><span class="n">Oil (WTI)</span><span class="v">≈$86.41</span><span class="c up">≈+4.9%</span></div>
+      <div class="q"><span class="n">Nasdaq-100 fut.</span><span class="v">≈−0.2%</span><span class="c down">Tue night US</span></div>
+    </div>
+    <p class="note">Tuesday 1 Dec is the most recent completed US session; Wednesday's starts at 21:30 WIB. Index closes from Yahoo Finance and CNBC; the 10-year, WTI and spot gold are CNBC late-session readings, so marked ≈; the dollar index is described from CNBC's gold report; futures from CNBC's evening update.</p>
+  </section>
+
+  <section class="lead" aria-labelledby="k-one">
+    <p class="kicker" id="k-one">The one thing to know <span class="asof">· updated Thu 03 Dec, 00:50 WIB</span></p>
+    <p class="big">The AI rebound is wobbling as Nvidia slips on the China chip probe, and a 10-year yield above 5% plus a near-5% jump in oil make Friday's jobs report the next big test.</p>
+    <ul>
+      <li>Today: by midday in New York the Dow was up 0.7% (361 points), the S&amp;P 500 near flat and the Nasdaq down 0.6% (Yahoo Finance); the 10-year yield is 5.064% (CNBC), Brent near $95.85 and WTI near $87.40 (Yahoo Finance).</li>
+      <li>Nvidia is in the red after a reported DOJ subpoena over chips diverted to China (Yahoo Finance); Huang faces the Senate Banking Committee on Thursday.</li>
+      <li>Money is rotating from chips into healthcare and financials: Astera Labs fell about 10% (CNBC). Friday's jobs report and next week's expected Fed hike are the next tests.</li>
+    </ul>
+  </section>
+
+  <!-- FEED:START — checks at 12:50, 21:50 and 00:50 WIB add items at the top of this list -->
+  <section class="feed" aria-labelledby="k-feed">
+    <div class="feed-head">
+      <h2 id="k-feed">Since this morning</h2>
+      <span class="stamp">Last updated Thu 03 Dec, 00:50 WIB · Next update 08:00 WIB (morning brief)</span>
+    </div>
+    <p class="how">Newest first. Items marked NEW came in with the latest check. Today's items stay here until the next morning brief, then move to the archive.</p>
+    <ol>
+<li class="new"><time>Thu<br>00:50</time><div><span class="tag hi">High impact</span><b>Dow climbs about 360 points as the Nasdaq slides on an AI pullback</b><p>At midday in New York the Dow was up 361 points, or 0.7%, the S&amp;P 500 was near flat and the Nasdaq was down 0.6%, as healthcare and financials gained while Nvidia and Alphabet fell (Yahoo Finance, CNBC). Money is rotating out of tech after a chip rebound that had lifted the S&amp;P 500 about 7% from its Nov. 20 close, and the Dow is heading for a seventh straight gain.</p></div></li>
+<li class="new"><time>Thu<br>00:50</time><div><span class="tag hi">High impact</span><b>Nvidia trades lower on report of Justice Department subpoenas over chip diversion</b><p>Nvidia was among the biggest drags on the Nasdaq after a Bloomberg report, carried by Yahoo Finance, that it has received DOJ subpoenas related to the alleged diversion of its chips to China; its general counsel is due to be interviewed by lawmakers on Wednesday. Huang's Senate Banking appearance on Thursday is the next test for AI chip stocks in the US, Taiwan and Korea.</p></div></li>
+<li class="new"><time>Thu<br>00:50</time><div><span class="tag mid">Medium impact</span><b>Astera Labs tumbles about 10% after Marvell's comment on UALink switches</b><p>Astera Labs fell about 10% in early trading after Marvell's CEO said "there is no longer a market for dedicated UALink switches," TD Cowen analysts noted (CNBC). Marvell itself was also lower after its results, adding to the pressure on AI networking chips.</p></div></li>
+<li class="new"><time>Thu<br>00:50</time><div><span class="tag mid">Medium impact</span><b>10-year yield holds above 5% and oil edges higher before Friday's jobs data</b><p>The 10-year Treasury yield was at 5.064%, up about 1 basis point, with the 2-year at 4.86% (CNBC), while Brent was near $95.85 and WTI near $87.40 after gaining close to 1% (Yahoo Finance). Rates and oil staying high keep a Fed hike next week firmly priced and weigh on importers Japan, Korea and Taiwan.</p></div></li>
+<li><time>Wed<br>21:50</time><div><span class="tag hi">High impact</span><b>Nvidia falls before the open as lawmakers say Huang admitted chips were diverted to China</b><p>Nvidia was down more than 1.5% in premarket trade and Nasdaq futures slipped, while Dow futures rose about 0.2% (CNBC, Yahoo Finance); House Foreign Affairs Chairman Brian Mast accused Huang of "willful blindness" on security risks. The pressure on the AI leader tests the three-day chip rebound in the US, Taiwan and Korea ahead of his Senate Banking hearing on Thursday.</p></div></li>
+<li><time>Wed<br>21:50</time><div><span class="tag mid">Medium impact</span><b>Software splits on earnings: GitLab jumps about 27%, MongoDB sinks about 12%</b><p>GitLab rose about 27.6% premarket after beating third-quarter estimates and raising its full-year outlook, while MongoDB fell about 12% despite a beat as customer additions and Atlas growth disappointed (Yahoo Finance, CNBC). Okta was down about 5% on guidance, a mixed read for software stocks after November's AI sell-off.</p></div></li>
+<li><time>Wed<br>21:50</time><div><span class="tag mid">Medium impact</span><b>Kospi leads Asia's close on chip gains; Hong Kong slips</b><p>The Kospi closed up 1.22% at 5,348.86 on gains in SK hynix and Samsung, the Nikkei rose 0.46% to 60,632.73 and the Hang Seng fell 0.60% to 22,663.35 (CNBC, Yahoo Finance). Asia finished below its early highs, as Nvidia's overnight weakness took some shine off the chip rally.</p></div></li>
+<li><time>Wed<br>12:50</time><div><span class="tag hi">High impact</span><b>Nvidia slips after hours as House Democrats open chip-diversion probe</b><p>Nvidia fell about 1.7% in after-hours trade after Rep. Gregory Meeks said Jensen Huang's testimony was the start of an investigation, saying Huang acknowledged some chips were diverted to China; Nasdaq futures turned lower overnight (Yahoo Finance). It adds headline risk for AI chips in the US, Taiwan and Korea ahead of Huang's Senate Banking hearing on Thursday.</p></div></li>
+<li><time>Wed<br>12:50</time><div><span class="tag mid">Medium impact</span><b>Asia holds gains but pares the early jump; Buffett's Japanese trading houses fall</b><p>The Kospi was up about 1.3% and the Nikkei about 0.6% after opening up roughly 2.7% and 1.3%, while the Hang Seng was lower (CNBC). Japanese trading houses held by Berkshire Hathaway mostly fell after Warren Buffett's death, bucking the wider rally (CNBC).</p></div></li>
+<li><time>Wed<br>12:50</time><div><span class="tag mid">Medium impact</span><b>Oil holds near Tuesday's highs after tankers hit mines near Hormuz</b><p>Brent was about $95 and WTI about $86.54 early Wednesday after Iran's Revolutionary Guards said two tankers struck naval mines off Oman's Musandam coast (CNBC). Firm oil keeps inflation worries alive before next week's expected Fed hike and weighs on importers Japan, Korea and Taiwan.</p></div></li>
+    </ol>
+  </section>
+  <!-- FEED:END -->
+
+  <div class="grid">
+    <main class="stories" aria-label="Top stories">
+      <p class="kicker">Morning brief · top stories, ranked by impact</p>
+      <p class="written">Written Wed 02 Dec, 07:49 WIB. For anything newer, see "Since this morning" above.</p>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 01 Dec</span></p>
+        <h3>Nvidia leads AI stocks higher as Huang faces Congress</h3>
+        <p>The Nasdaq closed 1.31% higher at 24,800.05, the S&amp;P 500 rose about 0.8% to 7,404.20 and the Dow added 0.2% to 50,935.33 (Yahoo Finance). Nvidia gained 2.7%, its third straight rise, as Jensen Huang met House committees over chip exports and after a Semafor report that President Trump has raised the idea of a US government stake in the company (CNBC). Semis, neoclouds and memory stocks all rose.</p>
+        <p class="why"><b>Why it matters:</b> The rebound from November's AI rout is holding for a third day, but the S&amp;P 500 is still well below its October peak; Huang's reported Senate appearance on Thursday is the next headline risk for chips in the US, Taiwan and Korea.</p>
+        <div class="who"><span>NVDA</span><span>QQQ</span><span>SMH</span><span>EWT</span><span>EWY</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 01 Dec</span></p>
+        <h3>10-year yield climbs above 5% on strong factory and jobs data</h3>
+        <p>The 10-year Treasury yield ended the session around 5.06%, up roughly 13 basis points, after the November ISM manufacturing index came in at 55.4 and October job openings rose to 7.7 million (CNBC, Yahoo Finance). The dollar index rose to its highest level since March 2025, and traders fully price a quarter-point Fed hike next week (CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Long-term rates above 5% raise borrowing costs and pressure stock valuations, especially richly valued tech; Friday's payrolls are the last big data point before the Fed decides.</p>
+        <div class="who"><span>TLT</span><span>SHY</span><span>UUP</span><span>FXY</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 01 Dec</span></p>
+        <h3>Oil jumps nearly 5% on fears the US–Iran war is flaring again</h3>
+        <p>WTI crude rose about 4.9% to roughly $86.41 a barrel and Brent about 4.8% to roughly $94.79, on worries about a re-escalation in the US–Iran war after reports of mine strikes near Hormuz and Houthi missiles fired toward Riyadh (CNBC, Yahoo Finance). The move partly reverses November's 21% slide in US crude.</p>
+        <p class="why"><b>Why it matters:</b> Higher oil feeds the inflation worries behind the Fed's expected hike and hurts oil importers such as Japan, Korea and Taiwan, while lifting energy stocks.</p>
+        <div class="who"><span>XLE</span><span>USO</span><span>BNO</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Tue 01 Dec</span></p>
+        <h3>Warren Buffett dies at 96</h3>
+        <p>Berkshire Hathaway said its chairman emeritus died peacefully in Omaha on Tuesday (CNBC, Yahoo Finance). Buffett handed the CEO role to Greg Abel in January; he built Berkshire from a struggling textile maker into a company worth more than $1 trillion and had pledged most of his roughly $160 billion fortune to charity (CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Succession is already in place, but Berkshire shares may react as markets weigh the loss of its founder and the eventual handling of his stake.</p>
+        <div class="who"><span>BRK.A</span><span>BRK.B</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Tue 01 Dec</span></p>
+        <h3>Marvell beats slightly and guides higher, but shares slip</h3>
+        <p>Marvell reported adjusted earnings of $1.11 a share against $1.09 expected and revenue in line at $3.16 billion, with stronger-than-expected guidance for the current quarter (CNBC). Shares fell about 2% as investors digested the results after rising about 5% during Tuesday's session (CNBC, Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> A muted reaction to good numbers suggests much of the AI-chip rebound is already priced in, a read-across for custom-chip and networking stocks.</p>
+        <div class="who"><span>MRVL</span><span>AVGO</span><span>SMH</span></div>
+      </article>
+    </main>
+
+    <aside class="rail">
+
+      <section aria-labelledby="k-cal">
+        <h2 id="k-cal">Coming up</h2>
+        <p class="note">All times Jakarta (WIB).</p>
+        <ul class="cal">
+          <li><time>Wed 2 Dec<br>21:30</time><div><b>US open</b><span>Follows Buffett news and Marvell results.</span></div></li>
+          <li><time>Thu 3 Dec</time><div><b>Huang before Senate Banking (reported)</b><span>First public testimony; date not firmly confirmed.</span></div></li>
+          <li><time>Fri 4 Dec</time><div><b>US November jobs report</b><span>8:30 a.m. ET, before the US open; forecast ≈86,000.</span></div></li>
+          <li><time>Thu 10 Dec<br>02:00</time><div><b>Fed decision</b><span>A quarter-point hike is fully priced.</span></div></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="earn" aria-labelledby="k-earn">
+    <h2 id="k-earn">Earnings scorecard</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Company</th><th>EPS vs est.</th><th>Revenue vs est.</th><th>Guidance</th><th>Stock</th></tr></thead>
+        <tbody>
+          <tr><td class="tk"><b>Marvell</b>MRVL</td><td>$1.11 vs $1.09 · beat</td><td>$3.16B · in line</td><td>Above expectations</td><td class="mv down">≈−2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Reported Tue 01 Dec after the US close. Source: CNBC.</p>
+  </section>
+
+  <footer>
+    <span>Past days: <a href="https://finance-news.aditihs1404.workers.dev/briefs/" target="_blank" rel="noopener">archive of earlier editions</a>.</span>
+    <span>Sources: CNBC and Yahoo Finance. These summaries are for your own reading, not buy or sell advice. Figures marked ≈ are approximate.</span>
+    <ul>
+      <li><a href="https://www.cnbc.com/2026/11/30/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC: S&amp;P 500 rises as AI trade kicks off December on a positive note</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/01/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC: S&amp;P 500 futures are flat after stocks begin December on a positive note</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-gain-support-225447387.html" target="_blank" rel="noopener">Yahoo Finance: S&amp;P 500, Nasdaq gain on support from revival in AI trade</a></li>
+      <li><a href="https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-1-dow-sp-500-nasdaq-nvidia-jensen-huang-151344304.html" target="_blank" rel="noopener">Yahoo Finance: Stock market today, Tuesday 1 December</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html" target="_blank" rel="noopener">CNBC: Warren Buffett, the billionaire sage of investing, dies at age 96</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/01/stocks-moving-the-most-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stocks making the biggest moves Tuesday</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/01/gold-prices-metal-federal-reserve-dollar.html" target="_blank" rel="noopener">CNBC: Gold declines as firm dollar weighs on sentiment</a></li>
+      <li><a href="https://finance.yahoo.com/markets/world-indices/articles/asian-shares-trade-mixed-technology-051157430.html" target="_blank" rel="noopener">Yahoo Finance: World markets after technology stocks led gains on Wall Street</a></li>
+    </ul>
+  </footer>
+</div>
+
+</body>
+</html>
