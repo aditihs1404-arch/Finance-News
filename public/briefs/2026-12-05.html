@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<body>
+<title>Markets &amp; Finance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single-edition newspaper page. Masthead, a market strip, the lead line,
+   then stories in a main column with a narrow Asia + calendar rail beside them. */
+:root {
+  --paper: #fbfbf8;
+  --ink: #16181d;
+  --ink-2: #4a4f59;
+  --rule: #d9d9d2;
+  --rule-strong: #16181d;
+  --accent: #1f3a5f;      /* deep ink blue, used for kicker labels and links */
+  --tint: #eef1f5;
+  --up: #0f7a3d;
+  --down: #b42318;
+  --hi: #b42318;
+  --mid: #a15c07;
+  --lo: #6b7280;
+  --display: "Newsreader", "Georgia", "Times New Roman", serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+    --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+  --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.mast { border-bottom: 3px double var(--rule-strong); padding-bottom: 14px; display: grid; gap: 6px; text-align: center; }
+.mast h1 { font: 700 clamp(2.4rem, 7vw, 4rem)/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.mast .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 500 0.78rem/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+/* Kicker labels */
+.kicker { font: 700 0.72rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 10px; }
+
+/* Market strip */
+.strip { display: grid; gap: 10px; }
+.tape { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.q { padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.q .n { font: 600 0.74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.q .v { font: 500 1rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.q .c { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ink-2); }
+.note { font-size: 0.8rem; color: var(--ink-2); margin: 0; }
+
+/* Lead */
+.lead { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.lead p.big { font: 600 clamp(1.4rem, 3.4vw, 2rem)/1.25 var(--display); margin: 0; text-wrap: balance; max-width: 30ch; }
+.lead ul { margin: 14px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 70ch; }
+
+/* Main grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.stories { display: flex; flex-direction: column; }
+.story { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px; min-width: 0; }
+.story:first-of-type { border-top: 0; padding-top: 0; }
+.story h3 { font: 700 clamp(1.25rem, 2.6vw, 1.5rem)/1.2 var(--display); margin: 0; text-wrap: balance; }
+.story p { margin: 0; max-width: 68ch; }
+.story .why { background: var(--tint); padding: 10px 12px; font-size: 0.95rem; }
+.story .why b { font-weight: 700; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.78rem/1 var(--data); }
+.who span { border: 1px solid var(--rule); padding: 4px 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 700 0.7rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.1em; }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tag.hi { color: var(--hi); } .tag.mid { color: var(--mid); } .tag.lo { color: var(--lo); }
+
+/* Rail */
+.rail { display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--rule); padding-left: 24px; min-width: 0; }
+@media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-strong); padding-top: 20px; } }
+.rail h2 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 4px; }
+.country { padding-block: 10px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.country:first-of-type { border-top: 0; }
+.country .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.country .row strong { font: 700 0.95rem/1.3 var(--body); }
+.country .row span { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.country p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+.cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.cal li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.cal li:first-child { border-top: 0; }
+.cal time { font: 500 0.78rem/1.35 var(--data); color: var(--accent); }
+.cal b { display: block; font-size: 0.95rem; }
+.cal span { font-size: 0.88rem; color: var(--ink-2); }
+
+/* Since this morning feed */
+.feed { display: grid; gap: 10px; border: 1px solid var(--rule-strong); padding: 14px 16px; }
+.feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.feed-head h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.stamp { font: 500 0.78rem/1.3 var(--data); color: var(--ink-2); }
+.feed ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.feed li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.feed li:first-child { border-top: 0; padding-top: 2px; }
+.feed time { font: 500 0.8rem/1.5 var(--data); color: var(--accent); }
+.feed b { display: block; font: 700 1rem/1.35 var(--body); }
+.feed p { margin: 2px 0 0; font-size: 0.93rem; color: var(--ink-2); max-width: 70ch; }
+.feed .empty { color: var(--ink-2); font-size: 0.92rem; margin: 0; }
+.feed .how { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+.feed li.new time::after { content: "NEW"; display: block; width: max-content; margin-top: 6px; padding: 3px 5px; font: 700 0.62rem/1 var(--body); letter-spacing: 0.1em; color: var(--paper); background: var(--accent); }
+.kicker .asof { font-weight: 500; letter-spacing: 0.06em; color: var(--ink-2); }
+.story .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.story .when { font: 500 0.75rem/1.3 var(--data); color: var(--ink-2); }
+.stories .written { margin: -4px 0 6px; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Earnings scorecard */
+.earn { display: grid; gap: 10px; }
+.earn h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.tbl { overflow-x: auto; border-top: 1px solid var(--rule-strong); }
+.tbl table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th { text-align: left; font: 700 0.7rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding: 10px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+.tbl td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl td.tk { font: 500 0.82rem/1.4 var(--data); white-space: nowrap; }
+.tbl td.tk b { display: block; font: 700 0.95rem/1.3 var(--body); }
+.tbl td.mv { font: 500 0.85rem/1.4 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 700 0.68rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 6px; border: 1px solid currentColor; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule-strong); padding-top: 14px; display: grid; gap: 8px; font-size: 0.82rem; color: var(--ink-2); }
+footer ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+footer li { overflow-wrap: anywhere; }
+</style>
+
+
+
+
+<div class="page">
+
+
+  <header class="mast">
+    <h1>Markets &amp; Finance</h1>
+    <div class="meta">
+      <span>Saturday, 5 December 2026</span>
+      <span>All times Jakarta (WIB)</span>
+      <span>Morning brief covers US session of Fri 04 Dec</span>
+    </div>
+  </header>
+
+  <section class="strip" aria-labelledby="k-close">
+    <p class="kicker" id="k-close">US close · Friday 4 Dec</p>
+    <div class="tape">
+      <div class="q"><span class="n">Dow</span><span class="v">50,760.79</span><span class="c down">−396.08 · −0.77%</span></div>
+      <div class="q"><span class="n">S&amp;P 500</span><span class="v">7,297.07</span><span class="c down">−1.47%</span></div>
+      <div class="q"><span class="n">Nasdaq</span><span class="v">24,186.78</span><span class="c down">−2.37%</span></div>
+      <div class="q"><span class="n">10-yr yield</span><span class="v">≈5.01–5.03%</span><span class="c down">≈−5 bp</span></div>
+      <div class="q"><span class="n">Dollar index</span><span class="v">≈104.92</span><span class="c down">≈−0.16%</span></div>
+      <div class="q"><span class="n">Gold (spot)</span><span class="v">≈$3,800</span><span class="c up">≈+0.5%</span></div>
+      <div class="q"><span class="n">Oil (WTI)</span><span class="v">≈$82.8</span><span class="c down">≈−1.9%</span></div>
+      <div class="q"><span class="n">Nasdaq-100 fut.</span><span class="v">closed</span><span class="c flat">reopen Mon ≈06:00 WIB</span></div>
+    </div>
+    <p class="note">Friday 4 Dec is the most recent completed US session; markets are shut for the weekend. Index closes from Yahoo Finance and CNBC. Yield, dollar, gold and oil are approximate readings reported by CNBC and Yahoo Finance (sources differ slightly), so marked ≈. The Nasdaq-100 index itself fell about 2.6% on Friday.</p>
+  </section>
+
+  <section class="lead" aria-labelledby="k-one">
+    <p class="kicker" id="k-one">The one thing to know <span class="asof">· updated Sat 05 Dec, 07:55 WIB</span></p>
+    <p class="big">An AI selloff led by Nvidia's delayed filing sent the Nasdaq down 2.4% on Friday, leaving next week's Fed decision as the market's next big test.</p>
+    <ul>
+      <li>After the close Nvidia confirmed the delay and disclosed "material weaknesses" in its financial reporting controls; it plans to file within the five-day extension, around 9 Dec, and slipped about 1% more after hours (Yahoo Finance).</li>
+      <li>OpenAI's reported revenue shortfall hit the whole AI trade: Oracle fell about 8–10% to a more than three-year low, Arm almost 9%, CoreWeave nearly 8% (CNBC, Yahoo Finance).</li>
+      <li>Despite Friday, all three US indexes held small gains for the week, and the 10-year yield eased toward 5% after payrolls unexpectedly fell (CNBC, Yahoo Finance).</li>
+    </ul>
+  </section>
+
+  <!-- FEED:START — checks at 12:50, 21:50 and 00:50 WIB add items at the top of this list -->
+  <section class="feed" aria-labelledby="k-feed">
+    <div class="feed-head">
+      <h2 id="k-feed">Since this morning</h2>
+      <span class="stamp">Last updated Sat 05 Dec, 07:55 WIB · Next update Mon 08:00 WIB</span>
+    </div>
+    <p class="how">Newest first. Items marked NEW came in with the latest check. Today's items stay here until the next morning brief, then move to the archive.</p>
+    <ol>
+<p class="empty">Next update Monday 08:00 WIB.</p>
+    </ol>
+  </section>
+  <!-- FEED:END -->
+
+  <div class="grid">
+    <main class="stories" aria-label="Top stories">
+      <p class="kicker">Morning brief · top stories, ranked by impact</p>
+      <p class="written">Written Sat 05 Dec, 07:55 WIB. For anything newer, see "Since this morning" above.</p>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Fri 04 Dec</span></p>
+        <h3>Nvidia delays its 10-Q and admits control weaknesses</h3>
+        <p>Nvidia fell about 8% intraday, to around $138.8, after Semafor reported it would miss Friday's 10-Q deadline; after the close it filed a late notice disclosing "material weaknesses" in its financial reporting controls and said it will file within the five-day extension (Yahoo Finance). The stock slipped about 1% more after hours.</p>
+        <p class="why"><b>Why it matters:</b> The world's most important AI stock now carries an accounting question mark, which weighs on its suppliers in Taiwan and Korea when Asia reopens Monday.</p>
+        <div class="who"><span>NVDA</span><span>SMH</span><span>TSM</span><span>EWY</span><span>EWT</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Fri 04 Dec</span></p>
+        <h3>Nasdaq drops 2.4% as AI selloff deepens; weekly gains survive</h3>
+        <p>The Dow lost 396.08 points, or 0.77%, to 50,760.79, the S&amp;P 500 fell 1.47% to 7,297.07 and the Nasdaq 2.37% to 24,186.78 (Yahoo Finance, CNBC). All three still ended the week slightly higher.</p>
+        <p class="why"><b>Why it matters:</b> Money is leaving AI winners even as the rest of the market holds up, a split that leaves tech-heavy indexes exposed.</p>
+        <div class="who"><span>QQQ</span><span>SPY</span><span>DIA</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Fri 04 Dec</span></p>
+        <h3>OpenAI revenue miss hits Oracle, CoreWeave and chipmakers</h3>
+        <p>After a Wall Street Journal report that OpenAI is falling short of its internal revenue targets, Oracle dropped about 8–10% below $100 to a more than three-year low, CoreWeave fell nearly 8%, Nebius more than 7%, Arm almost 9% and AMD 5% (CNBC, Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> Companies that borrowed or built heavily on OpenAI demand are being repriced, raising doubts over AI data-centre spending.</p>
+        <div class="who"><span>ORCL</span><span>CRWV</span><span>NBIS</span><span>ARM</span><span>AMD</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">7–11 Dec</span></p>
+        <h3>Week ahead: Fed decision and inflation data</h3>
+        <p>CNBC calls next week's Fed meeting and inflation data possibly the year's last major catalysts. A quarter-point hike on 9 Dec was still about 93% priced after November payrolls fell by 6,000, and the 10-year yield eased to about 5.01–5.03% (CNBC).</p>
+        <p class="why"><b>Why it matters:</b> A hike with the job market softening would test stocks already shaken by the AI selloff, and moves the yen and won.</p>
+        <div class="who"><span>TLT</span><span>UUP</span><span>FXY</span><span>QQQ</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Fri 04 Dec</span></p>
+        <h3>Bitcoin slides below $50,000; gold edges up</h3>
+        <p>Bitcoin fell below $50,000 as quantum-security worries lingered, while gold rose about 0.5% to roughly $3,800, with one analyst suggesting money rotating from crypto into the metal (Yahoo Finance, CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Crypto-linked stocks remain under pressure going into next week.</p>
+        <div class="who"><span>MSTR</span><span>COIN</span><span>GLD</span></div>
+      </article>
+    </main>
+
+    <aside class="rail">
+
+      <section aria-labelledby="k-cal">
+        <h2 id="k-cal">Coming up</h2>
+        <p class="note">All times Jakarta (WIB).</p>
+        <ul class="cal">
+          <li><time>Mon 7 Dec<br>08:00</time><div><b>Next morning brief</b><span>Asia reacts to Nvidia and the AI selloff.</span></div></li>
+          <li><time>≈Wed 9 Dec</time><div><b>Nvidia 10-Q extension ends</b><span>Five-day extension after Friday's late notice.</span></div></li>
+          <li><time>Thu 10 Dec<br>02:00</time><div><b>Fed decision</b><span>A quarter-point hike is about 93% priced.</span></div></li>
+          <li><time>7–11 Dec</time><div><b>US inflation data</b><span>Flagged by CNBC as a key catalyst for the week.</span></div></li>
+          <li><time>Thu 17 Dec</time><div><b>Lutnick testifies on export controls</b><span>Public Senate hearing; chip stocks in focus.</span></div></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="earn" aria-labelledby="k-earn">
+    <h2 id="k-earn">Earnings scorecard</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Company</th><th>Result</th><th>Revenue</th><th>Guidance</th><th>Stock</th></tr></thead>
+        <tbody>
+          <tr><td class="tk"><b>Ulta Beauty</b>ULTA</td><td>Beat</td><td>—</td><td>Raised fiscal year</td><td class="mv up">≈+6%</td></tr>
+          <tr><td class="tk"><b>SentinelOne</b>S</td><td>EPS $0.11</td><td>$315M</td><td>—</td><td class="mv up">≈+10%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Moves on Fri 04 Dec. Sources: CNBC, Yahoo Finance. "—" means not covered in the sources used.</p>
+  </section>
+
+  <footer>
+    <span>Past days: <a href="https://finance-news.aditihs1404.workers.dev/briefs/" target="_blank" rel="noopener">archive of earlier editions</a>.</span>
+    <span>Sources: CNBC and Yahoo Finance. These summaries are for your own reading, not buy or sell advice. Figures marked ≈ are approximate.</span>
+    <ul>
+      <li><a href="https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html" target="_blank" rel="noopener">Yahoo Finance: Dow, S&amp;P 500, Nasdaq sink as AI sell-off deepens</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-end-lower-225808140.html" target="_blank" rel="noopener">Yahoo Finance: S&amp;P 500, Nasdaq end lower amid Nvidia weakness</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/nvidia-just-admitted-financial-controls-222416843.html" target="_blank" rel="noopener">Yahoo Finance: Nvidia admitted its financial controls failed and delayed its 10-Q</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/04/stocks-moving-the-most-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stocks making the biggest moves Friday</a></li>
+      <li><a href="https://www.cnbc.com/amp/2026/12/04/treasury-yields-bonds-fed.html" target="_blank" rel="noopener">CNBC: 10-year Treasury yield slides after November jobs decline</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/04/stock-market-next-week-outlook-for-dec-7-11-2026.html" target="_blank" rel="noopener">CNBC: Next week's Fed meeting, inflation data</a></li>
+      <li><a href="https://ca.finance.yahoo.com/news/tech-sell-off-caps-session-181900979.html" target="_blank" rel="noopener">Yahoo Finance: Tech sell-off caps session but most gauges hold weekly gains</a></li>
+    </ul>
+  </footer>
+</div>
+
+</body>
+</html>
