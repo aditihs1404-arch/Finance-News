@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Markets &amp; Finance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single-edition newspaper page. Masthead, a market strip, the lead line,
+   then stories in a main column with a narrow Asia + calendar rail beside them. */
+:root {
+  --paper: #fbfbf8;
+  --ink: #16181d;
+  --ink-2: #4a4f59;
+  --rule: #d9d9d2;
+  --rule-strong: #16181d;
+  --accent: #1f3a5f;      /* deep ink blue, used for kicker labels and links */
+  --tint: #eef1f5;
+  --up: #0f7a3d;
+  --down: #b42318;
+  --hi: #b42318;
+  --mid: #a15c07;
+  --lo: #6b7280;
+  --display: "Newsreader", "Georgia", "Times New Roman", serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+    --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+  --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.mast { border-bottom: 3px double var(--rule-strong); padding-bottom: 14px; display: grid; gap: 6px; text-align: center; }
+.mast h1 { font: 700 clamp(2.4rem, 7vw, 4rem)/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.mast .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 500 0.78rem/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+/* Kicker labels */
+.kicker { font: 700 0.72rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 10px; }
+
+/* Market strip */
+.strip { display: grid; gap: 10px; }
+.tape { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.q { padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.q .n { font: 600 0.74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.q .v { font: 500 1rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.q .c { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ink-2); }
+.note { font-size: 0.8rem; color: var(--ink-2); margin: 0; }
+
+/* Lead */
+.lead { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.lead p.big { font: 600 clamp(1.4rem, 3.4vw, 2rem)/1.25 var(--display); margin: 0; text-wrap: balance; max-width: 30ch; }
+.lead ul { margin: 14px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 70ch; }
+
+/* Main grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.stories { display: flex; flex-direction: column; }
+.story { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px; min-width: 0; }
+.story:first-of-type { border-top: 0; padding-top: 0; }
+.story h3 { font: 700 clamp(1.25rem, 2.6vw, 1.5rem)/1.2 var(--display); margin: 0; text-wrap: balance; }
+.story p { margin: 0; max-width: 68ch; }
+.story .why { background: var(--tint); padding: 10px 12px; font-size: 0.95rem; }
+.story .why b { font-weight: 700; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.78rem/1 var(--data); }
+.who span { border: 1px solid var(--rule); padding: 4px 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 700 0.7rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.1em; }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tag.hi { color: var(--hi); } .tag.mid { color: var(--mid); } .tag.lo { color: var(--lo); }
+
+/* Rail */
+.rail { display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--rule); padding-left: 24px; min-width: 0; }
+@media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-strong); padding-top: 20px; } }
+.rail h2 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 4px; }
+.country { padding-block: 10px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.country:first-of-type { border-top: 0; }
+.country .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.country .row strong { font: 700 0.95rem/1.3 var(--body); }
+.country .row span { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.country p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+.cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.cal li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.cal li:first-child { border-top: 0; }
+.cal time { font: 500 0.78rem/1.35 var(--data); color: var(--accent); }
+.cal b { display: block; font-size: 0.95rem; }
+.cal span { font-size: 0.88rem; color: var(--ink-2); }
+
+/* Since this morning feed */
+.feed { display: grid; gap: 10px; border: 1px solid var(--rule-strong); padding: 14px 16px; }
+.feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.feed-head h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.stamp { font: 500 0.78rem/1.3 var(--data); color: var(--ink-2); }
+.feed ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.feed li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.feed li:first-child { border-top: 0; padding-top: 2px; }
+.feed time { font: 500 0.8rem/1.5 var(--data); color: var(--accent); }
+.feed b { display: block; font: 700 1rem/1.35 var(--body); }
+.feed p { margin: 2px 0 0; font-size: 0.93rem; color: var(--ink-2); max-width: 70ch; }
+.feed .empty { color: var(--ink-2); font-size: 0.92rem; margin: 0; }
+.feed .how { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+.feed li.new time::after { content: "NEW"; display: block; width: max-content; margin-top: 6px; padding: 3px 5px; font: 700 0.62rem/1 var(--body); letter-spacing: 0.1em; color: var(--paper); background: var(--accent); }
+.kicker .asof { font-weight: 500; letter-spacing: 0.06em; color: var(--ink-2); }
+.story .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.story .when { font: 500 0.75rem/1.3 var(--data); color: var(--ink-2); }
+.stories .written { margin: -4px 0 6px; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Earnings scorecard */
+.earn { display: grid; gap: 10px; }
+.earn h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.tbl { overflow-x: auto; border-top: 1px solid var(--rule-strong); }
+.tbl table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th { text-align: left; font: 700 0.7rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding: 10px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+.tbl td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl td.tk { font: 500 0.82rem/1.4 var(--data); white-space: nowrap; }
+.tbl td.tk b { display: block; font: 700 0.95rem/1.3 var(--body); }
+.tbl td.mv { font: 500 0.85rem/1.4 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 700 0.68rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 6px; border: 1px solid currentColor; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule-strong); padding-top: 14px; display: grid; gap: 8px; font-size: 0.82rem; color: var(--ink-2); }
+footer ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+footer li { overflow-wrap: anywhere; }
+</style>
+
+
+
+
+
+<div class="page">
+
+  <header class="mast">
+    <h1>Markets &amp; Finance</h1>
+    <div class="meta">
+      <span>Monday, 21 December 2026</span>
+      <span>All times Jakarta (WIB)</span>
+      <span>Morning brief covers US session of Fri 18 Dec</span>
+      <span>Weekend recap &amp; week ahead</span>
+    </div>
+  </header>
+
+  <section class="strip" aria-labelledby="k-close">
+    <p class="kicker" id="k-close">US close · Friday 18 Dec</p>
+    <div class="tape">
+      <div class="q"><span class="n">Dow</span><span class="v">49,574.63</span><span class="c up">+1.23%</span></div>
+      <div class="q"><span class="n">S&amp;P 500</span><span class="v">7,301.33</span><span class="c up">+1.46%</span></div>
+      <div class="q"><span class="n">Nasdaq</span><span class="v">24,888.18</span><span class="c up">+1.92%</span></div>
+      <div class="q"><span class="n">10-yr yield</span><span class="v">≈4.97%</span><span class="c flat">≈unchanged</span></div>
+      <div class="q"><span class="n">Dollar index</span><span class="v">firm</span><span class="c flat">near early-2025 high</span></div>
+      <div class="q"><span class="n">Gold</span><span class="v">≈$3,660</span><span class="c down">2nd weekly loss</span></div>
+      <div class="q"><span class="n">Oil (WTI)</span><span class="v">$81.25</span><span class="c down">−0.3%</span></div>
+      <div class="q"><span class="n">Nasdaq-100 fut.</span><span class="v">Mon early</span><span class="c up">+0.2%</span></div>
+    </div>
+    <p class="note">Friday 18 Dec is the most recent completed US session. Index closes from Yahoo Finance. For the week the Dow rose 1.2%, the S&amp;P 500 3.3% and the Nasdaq 5.5% (CNBC). Brent settled Friday at $90.02 and WTI at $81.25, both up more than 5% on the week (CNBC). Gold traded just below $3,660 (Yahoo Finance); no dollar-index close was found. Futures reopened Sunday evening US time with S&amp;P 500 futures up 0.1% and Nasdaq-100 futures up 0.2% (CNBC).</p>
+  </section>
+
+  <section class="lead" aria-labelledby="k-one">
+    <p class="kicker" id="k-one">The one thing to know <span class="asof">· updated Tue 22 Dec, 00:50 WIB</span></p>
+    <p class="big">Asia's tech-led rally broadened on Monday, with Taiwan's Taiex surging 2.9%, but Wednesday's PCE inflation report is the test, with traders pricing an ≈83% chance of another Fed hike in January.</p>
+    <ul>
+      <li>Today: US stocks pared early gains, with the S&amp;P 500 up 0.53% at 7,340.19, the Dow up 0.40% and the Nasdaq up about 0.4% by late morning New York time (Yahoo Finance); the 10-year yield rose back above 5% to 5.011% (CNBC). Earlier, the Taiex jumped 2.9%, the Kospi 1.8% and the Nikkei 1.3%.</li>
+      <li>Chip curbs: chip-equipment makers KLA, Applied Materials and Lam fell about 5% and ASML 3.4% before a House vote at about 04:00 WIB on bills that would limit AI-chip and chipmaking-tool sales to China (Yahoo Finance).</li>
+      <li>Gulf risk: Iran reported two more tankers hit near Hormuz and Rubio said the US is not close to ending the Iran war; the Houthis have also threatened all Saudi Red Sea ports after a drone hit a Jeddah gas company (CNBC).</li>
+    </ul>
+  </section>
+
+  <!-- FEED:START — checks at 12:50, 21:50 and 00:50 WIB add items at the top of this list -->
+  <section class="feed" aria-labelledby="k-feed">
+    <div class="feed-head">
+      <h2 id="k-feed">Since this morning</h2>
+      <span class="stamp">Last updated Tue 22 Dec, 00:50 WIB · Next update 08:00 WIB (morning brief)</span>
+    </div>
+    <p class="how">Newest first. Items marked NEW came in with the latest check. Today's items stay here until the next morning brief, then move to the archive.</p>
+    <ol>
+      <li class="new"><time>Tue<br>00:50</time><div><span class="tag hi">High impact</span><b>Chip-equipment stocks slide ahead of House vote on China curbs</b><p>KLA fell 5.2%, Applied Materials and Lam Research 5.1% each and ASML's US shares 3.4% in early trading as the House prepared to vote around 4 p.m. New York time (04:00 WIB) on the Senate's chip export package, which needs a two-thirds majority (Yahoo Finance). The bill would curb chipmaking-tool sales to China, which made up about 35% of Lam's and 34.5% of KLA's revenue last quarter, and China has promised a response.</p></div></li>
+      <li class="new"><time>Tue<br>00:50</time><div><span class="tag hi">High impact</span><b>10-year Treasury yield climbs back above 5%</b><p>The 10-year yield rose more than 3 basis points to 5.011%, with the 2-year at 4.852% and the 30-year at 5.402% (CNBC). Yields are back above 5% for the first time in two weeks ahead of Wednesday's PCE inflation report, which keeps pressure on stock valuations and Fed-hike bets.</p></div></li>
+      <li class="new"><time>Tue<br>00:50</time><div><span class="tag mid">Medium impact</span><b>Stocks pare early gains; Anthropic reverses lower</b><p>By late morning in New York the S&amp;P 500 was up 0.53% at 7,340.19, the Dow up 0.40% at 49,772.98 and the Nasdaq at 24,982.76, below their best levels after the open (Yahoo Finance). Anthropic fell about 8% on its first day in the Nasdaq-100 and neocloud names such as CoreWeave slipped, while X-Energy and Vistra rose more than 6% on a small-reactor plan with Amazon (CNBC).</p></div></li>
+      <li><time>Mon<br>21:55</time><div><span class="tag hi">High impact</span><b>Wall Street opens higher as megacaps lead</b><p>The S&amp;P 500 rose 0.7% and the Nasdaq 0.8% just after the open, with Alphabet up 4% and Meta, Microsoft and Tesla each up about 2% (CNBC). A fourth straight gain would extend the rebound into Wednesday's PCE inflation report and the Santa rally window.</p></div></li>
+      <li><time>Mon<br>21:55</time><div><span class="tag hi">High impact</span><b>Senate passes AI chip export curbs; House vote due Monday</b><p>The Senate passed three bills that would bar top AI chips from China and other adversaries, track where exported chips end up and push allies to limit chipmaking-tool sales to China, including ASML machines (CNBC, Yahoo Finance). If the House passes them, Nvidia, AMD and chip-equipment makers face tighter limits on China sales, against President Trump's position.</p></div></li>
+      <li><time>Mon<br>21:55</time><div><span class="tag mid">Medium impact</span><b>Anthropic joins the Nasdaq-100; Nvidia and Oracle climb</b><p>Anthropic officially replaced CoreWeave in the Nasdaq-100 on Monday, while Nvidia gained nearly 3% on reports that Anthropic is exploring debt financing to expand its Nvidia compute capacity and Oracle rose more than 4% before the open (CNBC). The moves show AI infrastructure spending is still driving the tech rebound.</p></div></li>
+      <li><time>Mon<br>21:55</time><div><span class="tag mid">Medium impact</span><b>Tanker attacks continue as Rubio says no end to the Iran war is near</b><p>Iran said two tankers struck mines near Hormuz on Sunday and the UKMTO reported attacks on a bulk carrier and a tanker on Monday, while Rubio said the US is not close to resolving the war (CNBC). Brent rose 0.64% to $90.60 and WTI 0.75% to $81.86, keeping inflation and Fed-hike worries alive.</p></div></li>
+      <li><time>Mon<br>12:55</time><div><span class="tag hi">High impact</span><b>Taiwan's Taiex surges 2.9% as Asia extends the tech rally</b><p>Taiwan led the region on Monday, while the Kospi gained 1.8% and the Nikkei 1.3% on tech and defense buying, with SoftBank up 8.8% (AP via Yahoo Finance). The move follows Wall Street's best three-day run since April 2025 and signals strong appetite for chipmakers such as TSMC heading into the US session.</p></div></li>
+      <li><time>Mon<br>12:55</time><div><span class="tag mid">Medium impact</span><b>AI spending plans ease worries about the AI trade</b><p>A run of spending announcements from Apple, Samsung, Anthropic and Nvidia helped calm concerns about the AI trade, though Micron's softer demand outlook limited gains (Yahoo Finance). China lagged, with the Hang Seng up 0.9% to 22,201.26 and Shanghai up 0.4% to 3,632.42.</p></div></li>
+    </ol>
+  </section>
+  <!-- FEED:END -->
+
+  <div class="grid">
+    <main class="stories" aria-label="Top stories">
+      <p class="kicker">Morning brief · top stories, ranked by impact</p>
+      <p class="written">Written Mon 21 Dec, 07:55 WIB. For anything newer, see "Since this morning" above.</p>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">21–25 Dec</span></p>
+        <h3>Week ahead: PCE inflation and GDP land Wednesday in a short week</h3>
+        <p>The November PCE price index, the Fed's preferred inflation gauge, and the final estimate of third-quarter GDP are both due Wednesday 23 Dec. Core PCE is expected at 3.2% year on year (FactSet) to 3.3% (Reuters poll), and headline at 3.7% (Dow Jones); GDP is seen unchanged at 4.3%. The Conference Board's consumer confidence survey comes Tuesday. Markets close early on Thursday and are shut on Christmas Day (CNBC).</p>
+        <p class="why"><b>Why it matters:</b> The Fed hiked to 4%–4.25% on 9 Dec and projects two more increases in 2027; futures price ≈83% odds of a January hike. A hot PCE could push the 10-year through 5%, while a soft one would help the rebound run into the "Santa Claus rally" window that starts Thursday. Thin holiday volume can exaggerate moves.</p>
+        <div class="who"><span>TLT</span><span>SPY</span><span>UUP</span><span>IWM</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Mon 21 Dec</span></p>
+        <h3>Futures edge up and Asia rallies after a winning week</h3>
+        <p>S&amp;P 500 futures rose 0.1%, Nasdaq-100 futures 0.2% and Dow futures about 55 points after the Sunday-evening reopen. In Tokyo the Nikkei 225 climbed 1.45% and in Seoul the Kospi gained 1%, with the small-cap Kosdaq up 2.03% (CNBC). Last week the S&amp;P 500 gained 3.3% and the Nasdaq 5.5%, led by chipmakers and cybersecurity stocks.</p>
+        <p class="why"><b>Why it matters:</b> Asia is looking past Micron's 6% drop on Friday, which is a good sign for SK Hynix, Samsung and other chip names. The Nasdaq is still about 10% below its record, so this week shows whether the bounce can keep going.</p>
+        <div class="who"><span>QQQ</span><span>SMH</span><span>EWJ</span><span>EWY</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Sun 20 Dec</span></p>
+        <h3>Houthis strike a Jeddah gas company and threaten Saudi Red Sea ports</h3>
+        <p>The Saudi-led coalition said a Houthi drone hit Khazeen, a liquefied petroleum gas storage and filling company in Jeddah. A Houthi spokesperson said Jeddah and all other Saudi ports on the Red Sea coast will be targets. This comes on top of Iran's tanker attacks, which hit at least eight ships in one day last week and lifted oil more than 5% for the week (CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Saudi Arabia's Red Sea ports are a key outlet that avoids the Strait of Hormuz, so threats there add to oil's risk premium. Higher oil keeps inflation and Fed-hike fears alive and hurts big importers Japan, Korea and Taiwan.</p>
+        <div class="who"><span>BNO</span><span>USO</span><span>XLE</span><span>JETS</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Fri 18 Dec</span></p>
+        <h3>Third-day rally put the S&amp;P 500 back above 7,300</h3>
+        <p>On Friday the Dow rose 1.23% to 49,574.63, the S&amp;P 500 1.46% to 7,301.33 and the Nasdaq 1.92% to 24,888.18 on a record options-expiry day (Yahoo Finance). Cybersecurity led, with CrowdStrike up 5.82%, while Micron fell 6.22% on a revenue outlook that only narrowly beat estimates and Nike fell 6.65% on a 29% drop in China sales (Yahoo Finance, CNBC).</p>
+        <p class="why"><b>Why it matters:</b> The rally is spreading beyond a few chip names into software, but very high expectations for memory makers mean even record quarters can disappoint.</p>
+        <div class="who"><span>SPY</span><span>CRWD</span><span>MU</span><span>NKE</span></div>
+      </article>
+    </main>
+
+    <aside class="rail">
+
+      <section aria-labelledby="k-cal">
+        <h2 id="k-cal">Coming up</h2>
+        <p class="note">All times Jakarta (WIB).</p>
+        <ul class="cal">
+          <li><time>Mon 21 Dec<br>21:30</time><div><b>US market opens</b><span>Holiday-shortened week begins.</span></div></li>
+          <li><time>Tue 22 Dec<br>22:00</time><div><b>US consumer confidence (Dec)</b><span>Conference Board survey; improvement expected.</span></div></li>
+          <li><time>Wed 23 Dec</time><div><b>US PCE inflation (Nov) and final Q3 GDP</b><span>Core PCE seen 3.2–3.3% y/y; GDP seen 4.3%. Exact release time not confirmed.</span></div></li>
+          <li><time>Thu 24 Dec</time><div><b>Early close; Santa rally window opens</b><span>US stocks close at 1 p.m. New York time (early Friday morning WIB).</span></div></li>
+          <li><time>Fri 25 Dec</time><div><b>US markets closed</b><span>Christmas holiday.</span></div></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Past days: <a href="https://finance-news.aditihs1404.workers.dev/briefs/" target="_blank" rel="noopener">archive of earlier editions</a>.</span>
+    <span>Sources: CNBC and Yahoo Finance. These summaries are for your own reading, not buy or sell advice. Figures marked ≈ are approximate.</span>
+    <ul>
+      <li><a href="https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stock futures tick higher after Wall Street posts winning week</a></li>
+      <li><a href="https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html" target="_blank" rel="noopener">CNBC: 3 big things we're watching in the holiday-shortened week ahead</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html" target="_blank" rel="noopener">CNBC: Iran-backed Houthis strike Jeddah gas company</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html" target="_blank" rel="noopener">CNBC: Oil prices amid spike in Iran tanker attacks</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/18/treasury-yields-bonds-fed.html" target="_blank" rel="noopener">CNBC: Treasury yields little changed as 10-year hovers under 5%</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stocks making the biggest moves Friday</a></li>
+      <li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212032624.html" target="_blank" rel="noopener">Yahoo Finance: How major US stock indexes fared Friday 12/18/2026</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html" target="_blank" rel="noopener">Yahoo Finance: Stocks surge again as S&amp;P 500 reclaims 7,300</a></li>
+      <li><a href="https://finance.yahoo.com/markets/commodities/articles/gold-slides-second-week-global-200340164.html" target="_blank" rel="noopener">Yahoo Finance: Gold slides for a second week</a></li>
+      <li><a href="https://finance.yahoo.com/economy/policy/articles/inflation-data-headlines-holiday-shortened-100314929.html" target="_blank" rel="noopener">Yahoo Finance: Inflation data headlines holiday-shortened week</a></li>
+    </ul>
+  </footer>
+</div>
+
+
+</body>
+</html>
