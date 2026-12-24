@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Markets &amp; Finance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single-edition newspaper page. Masthead, a market strip, the lead line,
+   then stories in a main column with a narrow Asia + calendar rail beside them. */
+:root {
+  --paper: #fbfbf8;
+  --ink: #16181d;
+  --ink-2: #4a4f59;
+  --rule: #d9d9d2;
+  --rule-strong: #16181d;
+  --accent: #1f3a5f;      /* deep ink blue, used for kicker labels and links */
+  --tint: #eef1f5;
+  --up: #0f7a3d;
+  --down: #b42318;
+  --hi: #b42318;
+  --mid: #a15c07;
+  --lo: #6b7280;
+  --display: "Newsreader", "Georgia", "Times New Roman", serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+    --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+  --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.mast { border-bottom: 3px double var(--rule-strong); padding-bottom: 14px; display: grid; gap: 6px; text-align: center; }
+.mast h1 { font: 700 clamp(2.4rem, 7vw, 4rem)/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.mast .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 500 0.78rem/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+/* Kicker labels */
+.kicker { font: 700 0.72rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 10px; }
+
+/* Market strip */
+.strip { display: grid; gap: 10px; }
+.tape { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.q { padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.q .n { font: 600 0.74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.q .v { font: 500 1rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.q .c { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ink-2); }
+.note { font-size: 0.8rem; color: var(--ink-2); margin: 0; }
+
+/* Lead */
+.lead { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.lead p.big { font: 600 clamp(1.4rem, 3.4vw, 2rem)/1.25 var(--display); margin: 0; text-wrap: balance; max-width: 30ch; }
+.lead ul { margin: 14px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 70ch; }
+
+/* Main grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.stories { display: flex; flex-direction: column; }
+.story { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px; min-width: 0; }
+.story:first-of-type { border-top: 0; padding-top: 0; }
+.story h3 { font: 700 clamp(1.25rem, 2.6vw, 1.5rem)/1.2 var(--display); margin: 0; text-wrap: balance; }
+.story p { margin: 0; max-width: 68ch; }
+.story .why { background: var(--tint); padding: 10px 12px; font-size: 0.95rem; }
+.story .why b { font-weight: 700; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.78rem/1 var(--data); }
+.who span { border: 1px solid var(--rule); padding: 4px 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 700 0.7rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.1em; }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tag.hi { color: var(--hi); } .tag.mid { color: var(--mid); } .tag.lo { color: var(--lo); }
+
+/* Rail */
+.rail { display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--rule); padding-left: 24px; min-width: 0; }
+@media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-strong); padding-top: 20px; } }
+.rail h2 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 4px; }
+.country { padding-block: 10px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.country:first-of-type { border-top: 0; }
+.country .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.country .row strong { font: 700 0.95rem/1.3 var(--body); }
+.country .row span { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.country p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+.cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.cal li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.cal li:first-child { border-top: 0; }
+.cal time { font: 500 0.78rem/1.35 var(--data); color: var(--accent); }
+.cal b { display: block; font-size: 0.95rem; }
+.cal span { font-size: 0.88rem; color: var(--ink-2); }
+
+/* Since this morning feed */
+.feed { display: grid; gap: 10px; border: 1px solid var(--rule-strong); padding: 14px 16px; }
+.feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.feed-head h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.stamp { font: 500 0.78rem/1.3 var(--data); color: var(--ink-2); }
+.feed ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.feed li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.feed li:first-child { border-top: 0; padding-top: 2px; }
+.feed time { font: 500 0.8rem/1.5 var(--data); color: var(--accent); }
+.feed b { display: block; font: 700 1rem/1.35 var(--body); }
+.feed p { margin: 2px 0 0; font-size: 0.93rem; color: var(--ink-2); max-width: 70ch; }
+.feed .empty { color: var(--ink-2); font-size: 0.92rem; margin: 0; }
+.feed .how { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+.feed li.new time::after { content: "NEW"; display: block; width: max-content; margin-top: 6px; padding: 3px 5px; font: 700 0.62rem/1 var(--body); letter-spacing: 0.1em; color: var(--paper); background: var(--accent); }
+.kicker .asof { font-weight: 500; letter-spacing: 0.06em; color: var(--ink-2); }
+.story .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.story .when { font: 500 0.75rem/1.3 var(--data); color: var(--ink-2); }
+.stories .written { margin: -4px 0 6px; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Earnings scorecard */
+.earn { display: grid; gap: 10px; }
+.earn h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.tbl { overflow-x: auto; border-top: 1px solid var(--rule-strong); }
+.tbl table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th { text-align: left; font: 700 0.7rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding: 10px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+.tbl td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl td.tk { font: 500 0.82rem/1.4 var(--data); white-space: nowrap; }
+.tbl td.tk b { display: block; font: 700 0.95rem/1.3 var(--body); }
+.tbl td.mv { font: 500 0.85rem/1.4 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 700 0.68rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 6px; border: 1px solid currentColor; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule-strong); padding-top: 14px; display: grid; gap: 8px; font-size: 0.82rem; color: var(--ink-2); }
+footer ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+footer li { overflow-wrap: anywhere; }
+</style>
+
+
+
+
+
+<div class="page">
+
+  <header class="mast">
+    <h1>Markets &amp; Finance</h1>
+    <div class="meta">
+      <span>Wednesday, 23 December 2026</span>
+      <span>All times Jakarta (WIB)</span>
+      <span>Morning brief covers US session of Tue 22 Dec</span>
+    </div>
+  </header>
+
+  <section class="strip" aria-labelledby="k-close">
+    <p class="kicker" id="k-close">US close · Tuesday 22 Dec</p>
+    <div class="tape">
+      <div class="q"><span class="n">Dow</span><span class="v">49,781.23</span><span class="c down">−0.04%</span></div>
+      <div class="q"><span class="n">S&amp;P 500</span><span class="v">7,318.07</span><span class="c down">−0.42%</span></div>
+      <div class="q"><span class="n">Nasdaq</span><span class="v">24,745.98</span><span class="c down">−1.08%</span></div>
+      <div class="q"><span class="n">10-yr yield</span><span class="v">≈5.01%</span><span class="c flat">little changed</span></div>
+      <div class="q"><span class="n">Dollar index</span><span class="v">≈106</span><span class="c flat">steady</span></div>
+      <div class="q"><span class="n">Gold</span><span class="v">≈$3,580</span><span class="c down">≈−1%</span></div>
+      <div class="q"><span class="n">Oil (WTI)</span><span class="v">$84.34</span><span class="c up">+3.3%</span></div>
+      <div class="q"><span class="n">Nasdaq-100 fut.</span><span class="v">Tue evening</span><span class="c up">+0.4%</span></div>
+    </div>
+    <p class="note">Tuesday 22 Dec is the most recent completed US session. Index closes and the WTI settlement are from Yahoo Finance; Brent settled at $93.90, up 3.6%. The 10-year yield and spot gold are readings taken during Tuesday, not official closes. No Tuesday close was found for the dollar index: it was reported as steady, and the level shown is from Monday's reports. Futures are from Tuesday evening US time, when S&amp;P 500 futures were up 0.2% (CNBC).</p>
+  </section>
+
+  <section class="lead" aria-labelledby="k-one">
+    <p class="kicker" id="k-one">The one thing to know <span class="asof">· updated Thu 24 Dec, 00:51 WIB</span></p>
+    <p class="big">China is weighing a rare earth export ban to hit back at the US chip bill, raising the stakes as Trump decides whether to sign it.</p>
+    <ul>
+      <li>Today: US stocks are modestly higher, with the S&amp;P 500 up 0.3% and the Nasdaq 0.5% around midday in New York. Oil has dropped, with WTI down 3.8% during the session after Trump played down new strikes on Iran. In Asia on Wednesday, the Nikkei closed down 1.3% and the Kospi up 1%, while Taiwan’s Taiex was down about 3% during trading (CNBC, Yahoo Finance).</li>
+      <li>Chips: Trump has not said whether he will sign or veto the bill, but warned it would “likely cause a large-scale trade war”. China’s possible reply is wider rare earth curbs, with the trade truce due to expire on 10 January. Nvidia got some support from a report that SpaceX plans to buy $250 billion of its chips (CNBC, Yahoo Finance).</li>
+      <li>Rates: US core PCE inflation rose to 3.4% in November, a three-year high, and weekly jobless claims stayed low at 181,000. The 10-year yield was near 5.03% after the report, and markets see about an 85% chance of a January Fed hike (CNBC, Yahoo Finance).</li>
+    </ul>
+  </section>
+
+  <!-- FEED:START — checks at 12:50, 21:50 and 00:50 WIB add items at the top of this list -->
+  <section class="feed" aria-labelledby="k-feed">
+    <div class="feed-head">
+      <h2 id="k-feed">Since this morning</h2>
+      <span class="stamp">Last updated Thu 24 Dec, 00:51 WIB · Next update 08:00 WIB (morning brief)</span>
+    </div>
+    <p class="how">Newest first. Items marked NEW came in with the latest check. Today's items stay here until the next morning brief, then move to the archive.</p>
+    <ol>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag hi">High impact</span><b>Oil slides on hopes of calm with Iran</b><p>US crude (WTI) was down 3.8% during Wednesday’s session, on course for its worst day since 11 December, after Trump said he had no immediate plans to strike Iran (CNBC). That roughly wipes out Tuesday’s 3.3% jump and eases some inflation pressure, which helps airlines and big importers such as Japan, Korea and Taiwan but hurts oil producers.</p></div></li>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag hi">High impact</span><b>SpaceX reportedly plans to buy $250 billion of Nvidia chips</b><p>SpaceX is on track to buy about $250 billion of Nvidia chips in 2027, the New York Times reported, citing people familiar with the matter; Nvidia rose about 0.7% and SpaceX more than 1.5% after the report (Yahoo Finance, CNBC). The order would be more than a third of Nvidia’s projected annual sales, which supports demand but leaves it more reliant on one customer, reportedly at a discount.</p></div></li>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag mid">Medium impact</span><b>US stocks hold gains at midday</b><p>The S&amp;P 500 was up 0.3%, the Nasdaq 0.5% and the Dow about 108 points, or 0.2%, around midday in New York (CNBC). Investors are looking past the hot inflation report, though AMD, Marvell and Intel each fell more than 1% earlier in the session on trade-war worries.</p></div></li>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag mid">Medium impact</span><b>Nissan’s US shares jump on Toyota tie-up report</b><p>Nissan’s US-listed shares rose more than 13% in early trading after Nikkei reported talks on hybrid engine supply and a possible Toyota stake (CNBC). Toyota said it is not considering a capital alliance, so some of the jump could fade when Tokyo opens on Thursday.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag hi">High impact</span><b>China weighs a rare earth export ban over the US chip bill</b><p>Beijing is considering broader curbs on rare earth exports, possibly an outright ban, in response to the chip bill, two sources told Reuters; no decision has been confirmed (Yahoo Finance). Rare earths are vital for chips, cars and defence, so a ban would hurt US and Asian manufacturers, while US miners such as MP Materials gained 6–7% in morning trading.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag hi">High impact</span><b>Core US inflation hits a three-year high of 3.4%</b><p>Core PCE rose 0.2% on the month and 3.4% on the year in November, above the 3.3% expected, and headline PCE was 3.8% against a 3.7% forecast (CNBC, Yahoo Finance). It strengthens the case for another Fed hike in January, which traders put at about 85%, and the 10-year yield rose above 5.02% after the report.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag mid">Medium impact</span><b>US stocks edge up despite the hot inflation report</b><p>After a flat open, the S&amp;P 500 was up about 0.4%, the Nasdaq 0.5% and the Dow 196 points, or 0.4%, in early trading (CNBC). The calm reaction suggests a January hike was already largely priced in, though holiday trading is thin and moves can reverse quickly.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag mid">Medium impact</span><b>Nikkei closes down 1.3% while the Kospi gains 1%</b><p>The Nikkei finished at 60,196.63, down 1.34%, a deeper loss than at midday, while the Kospi ended up 0.97% at 5,223.44 (CNBC). Chip-equipment makers weighed on Tokyo because the US bill would press allies such as Japan to limit chip-tool sales to China.</p></div></li>
+      <li><time>Wed<br>12:53</time><div><span class="tag hi">High impact</span><b>Taiwan stocks tumble about 3% as TSMC slides</b><p>The Taiex was down about 3% and TSMC 3.5% in Wednesday trading, after the US chip sell-off tied to the China export bill (Yahoo Finance). It matters because TSMC makes Nvidia’s most advanced chips, so the drop shows Asia’s chip worries have not faded even with Trump sounding doubtful about the bill.</p></div></li>
+      <li><time>Wed<br>12:53</time><div><span class="tag mid">Medium impact</span><b>Hong Kong jumps more than 2% while Tokyo slips</b><p>The Hang Seng rose 2.2% to 22,716.39 and the Kospi 0.9% to 5,218.12, while the Nikkei fell 0.9% to 60,446.41 with Advantest down 3% (Yahoo Finance, readings during Wednesday trading). Investors are betting that US curbs will speed up China’s push to make its own chips, which helps Hong Kong-listed Chinese tech even as chip-equipment makers in Japan fall.</p></div></li>
+      <li><time>Wed<br>12:53</time><div><span class="tag mid">Medium impact</span><b>US futures turn lower before tonight’s inflation report</b><p>At 10:53 WIB, Nasdaq-100 futures were down 0.53% and S&amp;P 500 futures 0.25%, reversing Tuesday evening’s small gains (Yahoo Finance). It points to a cautious mood before PCE inflation at 20:30 WIB, with futures markets pricing about an 83% chance of a January Fed hike.</p></div></li>
+      <li><time>Wed<br>12:53</time><div><span class="tag mid">Medium impact</span><b>Oil eases after Trump says “no immediate plan” to strike Iran</b><p>Brent slipped 0.5% to $93.42 and WTI 0.2% to $84.17 in early Asian trading, after Trump said there was “no immediate plan” for new military action against Iran (CNBC, Yahoo Finance). That takes a little heat out of Tuesday’s jump of more than 3%, but attacks on Gulf shipping still threaten supply.</p></div></li>
+    </ol>
+  </section>
+  <!-- FEED:END -->
+
+  <div class="grid">
+    <main class="stories" aria-label="Top stories">
+      <p class="kicker">Morning brief · top stories, ranked by impact</p>
+      <p class="written">Written Wed 23 Dec, 07:49 WIB. For anything newer, see "Since this morning" above.</p>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 22 Dec</span></p>
+        <h3>Trump signals doubts about signing the China chip bill</h3>
+        <p>In a Wall Street Journal interview, Trump said the bill “could drive these stocks down very substantially” and that this would not be good for the country. Asked by reporters whether he would sign, he said “we’ll see”. The bill passed the House 331–0 and the Senate unanimously. It would bar sales of Nvidia Blackwell-class chips, and comparable AMD chips, to China for at least 18 months, and press allies to limit chip-tool sales there (Yahoo Finance, CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Congress has left Washington for the year, so Trump may be able to let the bill die without a formal veto; if he does veto it, lawmakers could try to override him in January. A block would help Nvidia, AMD and the toolmakers. A signature would bring the “resolute countermeasures” China has promised, just before the trade truce expires on 10 January.</p>
+        <div class="who"><span>NVDA</span><span>AMD</span><span>ASML</span><span>LRCX</span><span>TSM</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 22 Dec</span></p>
+        <h3>Chip stocks drop and Nvidia loses a credit-rating notch</h3>
+        <p>Nvidia closed down 4.6% after S&amp;P Global cut its rating to AA- from AA with a negative outlook, citing potential export-control violations and weak executive oversight. The wider chip index also lost 4.6%, and ASML’s US shares fell 4.2%. That ended a four-day rally: the S&amp;P 500 slipped 0.42% to 7,318.07 and the Nasdaq 1.08% to 24,745.98, while the Dow was almost flat (Yahoo Finance, CNBC).</p>
+        <p class="why"><b>Why it matters:</b> The rating is still high investment grade, so the direct effect on borrowing costs should be small. The larger concern is governance at one of the most heavily weighted US stocks. The flat Dow suggests investors were selling chips rather than the whole market. In Asia on Tuesday, the Kospi closed down 2.2% and the Nikkei 0.7%.</p>
+        <div class="who"><span>NVDA</span><span>AMD</span><span>MRVL</span><span>ASML</span><span>SMH</span><span>QQQ</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Wed 23 Dec</span></p>
+        <h3>US inflation report tonight will test January rate-hike bets</h3>
+        <p>November PCE inflation, the Fed’s preferred gauge, is due at 20:30 WIB. Core PCE is expected to rise 0.2% on the month and 3.2% on the year, after 3.3% in October. The final estimate of third-quarter GDP is seen unchanged at 4.3%. Traders put the chance of a January hike at 85%, after the Fed raised rates to 4%–4.25% on 9 December (CNBC, Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> With the 10-year yield already near 5.01%, a hot number could push yields higher and hurt tech stocks and gold; a soft one would ease the pressure. The backdrop is mixed: consumer confidence fell to 92.2 in December from 102.4, well below forecasts. Holiday trading is thin, which can exaggerate moves.</p>
+        <div class="who"><span>TLT</span><span>SPY</span><span>QQQ</span><span>GLD</span><span>UUP</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Tue 22 Dec</span></p>
+        <h3>Oil jumps more than 3% to a near three-week high</h3>
+        <p>Brent settled at $93.90, up 3.6%, and WTI at $84.34, up 3.3%. Houthi attacks hit Saudi energy sites, and Iran’s Revolutionary Guards said four tankers had been hit by explosives in the Strait of Hormuz. Saudi exports at their highest since February limited the gains (Yahoo Finance, CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Dearer oil adds to inflation worries while the Fed is still raising rates. It helps US oil producers but raises costs for airlines and for big importers Japan, Korea and Taiwan.</p>
+        <div class="who"><span>BNO</span><span>USO</span><span>XLE</span><span>XOM</span><span>JETS</span></div>
+      </article>
+    </main>
+
+    <aside class="rail">
+
+      <section aria-labelledby="k-cal">
+        <h2 id="k-cal">Coming up</h2>
+        <p class="note">All times Jakarta (WIB).</p>
+        <ul class="cal">
+          <li><time>Wed 23 Dec<br>20:30</time><div><b>US PCE inflation (Nov), final Q3 GDP, durable goods</b><span>Core PCE seen at 3.2% y/y; GDP seen unchanged at 4.3%.</span></div></li>
+          <li><time>Fri 25 Dec<br>01:00</time><div><b>US stocks close early</b><span>Thursday 24 Dec session ends at 1 p.m. New York time.</span></div></li>
+          <li><time>Fri 25 Dec</time><div><b>US markets closed</b><span>Christmas holiday.</span></div></li>
+          <li><time>Thu 31 Dec<br>02:00</time><div><b>Fed minutes</b><span>From the 8–9 December meeting, when the Fed raised rates.</span></div></li>
+          <li><time>Sun 10 Jan</time><div><b>US–China trade truce expires</b><span>Talks on an extension are under way.</span></div></li>
+          <li><time>Date not set</time><div><b>Trump decision on the chip export bill</b><span>Sign, veto or let it lapse; watch for China’s response.</span></div></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Past days: <a href="https://finance-news.aditihs1404.workers.dev/briefs/" target="_blank" rel="noopener">archive of earlier editions</a>.</span>
+    <span>Sources: CNBC and Yahoo Finance. These summaries are for your own reading, not buy or sell advice. Figures marked ≈ are approximate.</span>
+    <ul>
+      <li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html" target="_blank" rel="noopener">Yahoo Finance: How major US stock indexes fared Tuesday 12/22/2026</a></li>
+      <li><a href="https://finance.yahoo.com/technology/ai/articles/p-500-nasdaq-futures-slip-101249536.html" target="_blank" rel="noopener">Yahoo Finance: S&amp;P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stock futures and Asia open, live updates</a></li>
+      <li><a href="https://finance.yahoo.com/technology/ai/articles/trump-signals-skepticism-chip-export-233142309.html" target="_blank" rel="noopener">Yahoo Finance: Trump signals skepticism on chip export bill in WSJ interview</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html" target="_blank" rel="noopener">CNBC: Trump leaves open whether he’ll sign AI chip export control bill</a></li>
+      <li><a href="https://finance.yahoo.com/technology/ai/articles/chip-export-bill-stands-lose-185030128.html" target="_blank" rel="noopener">Yahoo Finance: What’s in the chip export bill and will Trump sign it?</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html" target="_blank" rel="noopener">CNBC: Nvidia credit rating cut by S&amp;P</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html" target="_blank" rel="noopener">CNBC: Chip stocks fall after House passes bill tightening AI export controls</a></li>
+      <li><a href="https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-pause-global-rebound-072122670.html" target="_blank" rel="noopener">Yahoo Finance: Threat of renewed US-China chip war hits stocks</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html" target="_blank" rel="noopener">CNBC: Treasury yields, investors look ahead to key inflation gauge</a></li>
+      <li><a href="https://finance.yahoo.com/economy/policy/articles/key-data-fed-signals-watch-212031354.html" target="_blank" rel="noopener">Yahoo Finance: Key data and Fed signals to watch</a></li>
+      <li><a href="https://finance.yahoo.com/economy/articles/us-consumer-confidence-falls-december-151855587.html" target="_blank" rel="noopener">Yahoo Finance: US consumer confidence falls in December</a></li>
+      <li><a href="https://finance.yahoo.com/energy/articles/oil-rises-iran-tanker-attacks-034057702.html" target="_blank" rel="noopener">Yahoo Finance: Oil settles higher on increased tanker attacks</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/22/oil-price-today-wti-brent-hormuz.html" target="_blank" rel="noopener">CNBC: Oil prices jump more than 3% on escalating Middle East attacks</a></li>
+      <li><a href="https://finance.yahoo.com/markets/commodities/articles/gold-prices-today-investors-know-143057661.html" target="_blank" rel="noopener">Yahoo Finance: Gold prices today</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/21/dollar-price-today-euro-federal-reserve.html" target="_blank" rel="noopener">CNBC: Dollar nudges down as market awaits inflation data</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/18/stock-market-week-ahead-santa-claus-rally-christmas-2026.html" target="_blank" rel="noopener">CNBC: Week ahead and economic calendar</a></li>
+    </ul>
+  </footer>
+</div>
+
+</body>
+</html>
