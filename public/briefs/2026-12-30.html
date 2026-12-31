@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Markets &amp; Finance</title>
+<meta name="claude:search" content="A daily markets news page laid out like a newspaper: US closing prices, the one thing to know, a feed of updates through the day, ranked top stories, and a calendar of coming events in Jakarta time. Also called a morning market brief.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single-edition newspaper page. Masthead, a market strip, the lead line,
+   then stories in a main column with a narrow Asia + calendar rail beside them. */
+:root {
+  --paper: #fbfbf8;
+  --ink: #16181d;
+  --ink-2: #4a4f59;
+  --rule: #d9d9d2;
+  --rule-strong: #16181d;
+  --accent: #1f3a5f;      /* deep ink blue, used for kicker labels and links */
+  --tint: #eef1f5;
+  --up: #0f7a3d;
+  --down: #b42318;
+  --hi: #b42318;
+  --mid: #a15c07;
+  --lo: #6b7280;
+  --display: "Newsreader", "Georgia", "Times New Roman", serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+    --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121417; --ink: #ecebe6; --ink-2: #a8acb4; --rule: #2c3036; --rule-strong: #ecebe6;
+  --accent: #8fb3e0; --tint: #1b2027; --up: #4ccb7f; --down: #f2766b; --hi: #f2766b; --mid: #e3a33b; --lo: #9aa0aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.mast { border-bottom: 3px double var(--rule-strong); padding-bottom: 14px; display: grid; gap: 6px; text-align: center; }
+.mast h1 { font: 700 clamp(2.4rem, 7vw, 4rem)/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.mast .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 500 0.78rem/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+/* Kicker labels */
+.kicker { font: 700 0.72rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 10px; }
+
+/* Market strip */
+.strip { display: grid; gap: 10px; }
+.tape { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.q { padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.q .n { font: 600 0.74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.q .v { font: 500 1rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.q .c { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ink-2); }
+.note { font-size: 0.8rem; color: var(--ink-2); margin: 0; }
+
+/* Lead */
+.lead { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.lead p.big { font: 600 clamp(1.4rem, 3.4vw, 2rem)/1.25 var(--display); margin: 0; text-wrap: balance; max-width: 30ch; }
+.lead ul { margin: 14px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 70ch; }
+
+/* Main grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.stories { display: flex; flex-direction: column; }
+.story { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px; min-width: 0; }
+.story:first-of-type { border-top: 0; padding-top: 0; }
+.story h3 { font: 700 clamp(1.25rem, 2.6vw, 1.5rem)/1.2 var(--display); margin: 0; text-wrap: balance; }
+.story p { margin: 0; max-width: 68ch; }
+.story .why { background: var(--tint); padding: 10px 12px; font-size: 0.95rem; }
+.story .why b { font-weight: 700; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.78rem/1 var(--data); }
+.who span { border: 1px solid var(--rule); padding: 4px 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 700 0.7rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.1em; }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tag.hi { color: var(--hi); } .tag.mid { color: var(--mid); } .tag.lo { color: var(--lo); }
+
+/* Rail */
+.rail { display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--rule); padding-left: 24px; min-width: 0; }
+@media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-strong); padding-top: 20px; } }
+.rail h2 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 4px; }
+.country { padding-block: 10px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.country:first-of-type { border-top: 0; }
+.country .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.country .row strong { font: 700 0.95rem/1.3 var(--body); }
+.country .row span { font: 500 0.82rem/1.3 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.country p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+.cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.cal li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.cal li:first-child { border-top: 0; }
+.cal time { font: 500 0.78rem/1.35 var(--data); color: var(--accent); }
+.cal b { display: block; font-size: 0.95rem; }
+.cal span { font-size: 0.88rem; color: var(--ink-2); }
+
+/* Since this morning feed */
+.feed { display: grid; gap: 10px; border: 1px solid var(--rule-strong); padding: 14px 16px; }
+.feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.feed-head h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.stamp { font: 500 0.78rem/1.3 var(--data); color: var(--ink-2); }
+.feed ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.feed li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.feed li:first-child { border-top: 0; padding-top: 2px; }
+.feed time { font: 500 0.8rem/1.5 var(--data); color: var(--accent); }
+.feed b { display: block; font: 700 1rem/1.35 var(--body); }
+.feed p { margin: 2px 0 0; font-size: 0.93rem; color: var(--ink-2); max-width: 70ch; }
+.feed .empty { color: var(--ink-2); font-size: 0.92rem; margin: 0; }
+.feed .how { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+.feed li.new time::after { content: "NEW"; display: block; width: max-content; margin-top: 6px; padding: 3px 5px; font: 700 0.62rem/1 var(--body); letter-spacing: 0.1em; color: var(--paper); background: var(--accent); }
+.kicker .asof { font-weight: 500; letter-spacing: 0.06em; color: var(--ink-2); }
+.story .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.story .when { font: 500 0.75rem/1.3 var(--data); color: var(--ink-2); }
+.stories .written { margin: -4px 0 6px; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Earnings scorecard */
+.earn { display: grid; gap: 10px; }
+.earn h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; }
+.tbl { overflow-x: auto; border-top: 1px solid var(--rule-strong); }
+.tbl table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th { text-align: left; font: 700 0.7rem/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding: 10px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+.tbl td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl td.tk { font: 500 0.82rem/1.4 var(--data); white-space: nowrap; }
+.tbl td.tk b { display: block; font: 700 0.95rem/1.3 var(--body); }
+.tbl td.mv { font: 500 0.85rem/1.4 var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 700 0.68rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 6px; border: 1px solid currentColor; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule-strong); padding-top: 14px; display: grid; gap: 8px; font-size: 0.82rem; color: var(--ink-2); }
+footer ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+footer li { overflow-wrap: anywhere; }
+</style>
+
+
+
+
+
+<div class="page">
+
+  <header class="mast">
+    <h1>Markets &amp; Finance</h1>
+    <div class="meta">
+      <span>Wednesday, 30 December 2026</span>
+      <span>All times Jakarta (WIB)</span>
+      <span>Morning brief covers US session of Tue 29 Dec</span>
+    </div>
+  </header>
+
+  <section class="strip" aria-labelledby="k-close">
+    <p class="kicker" id="k-close">US close · Tuesday 29 Dec</p>
+    <div class="tape">
+      <div class="q"><span class="n">Dow</span><span class="v">50,455.94</span><span class="c down">−0.05%</span></div>
+      <div class="q"><span class="n">S&amp;P 500</span><span class="v">7,393.40</span><span class="c down">−0.34%</span></div>
+      <div class="q"><span class="n">Nasdaq</span><span class="v">24,936.33</span><span class="c down">−0.61%</span></div>
+      <div class="q"><span class="n">10-yr yield</span><span class="v">≈5.06%</span><span class="c up">higher</span></div>
+      <div class="q"><span class="n">Dollar index</span><span class="v">≈106.4</span><span class="c flat">little changed</span></div>
+      <div class="q"><span class="n">Gold</span><span class="v">≈$3,588</span><span class="c down">slightly lower</span></div>
+      <div class="q"><span class="n">Oil (WTI)</span><span class="v">$78.93</span><span class="c down">−1.2%</span></div>
+      <div class="q"><span class="n">Nasdaq-100 fut.</span><span class="v">≈−0.1%</span><span class="c flat">early Wed</span></div>
+    </div>
+    <p class="note">Index closes and the oil settlement are from CNBC and Yahoo Finance. The 10-year yield and gold are readings taken during Tuesday’s session (gold at 21:00 WIB), so they may differ from the final levels. The dollar index is Monday’s level: reports called it flat on Tuesday but gave no new figure. For Nasdaq-100 futures, only the percentage move was found.</p>
+  </section>
+
+  <section class="lead" aria-labelledby="k-one">
+    <p class="kicker" id="k-one">The one thing to know <span class="asof">· updated Thu 31 Dec, 00:51 WIB</span></p>
+    <p class="big">US stocks are heading for a third day of losses, as traders wait for the Fed minutes with the 10-year Treasury yield still above 5%.</p>
+    <ul>
+      <li>Today: US stocks have turned lower, with the S&amp;P 500 down about 0.7% and the Dow and Nasdaq about 0.8% at 00:44 WIB. Nvidia and Meta are down nearly 2% and SpaceX about 3%, while cybersecurity and airline shares are higher. Brent crude was around $87 to $88, and the 10-year yield was about 5.06% to 5.08% (CNBC, Yahoo Finance).</li>
+      <li>Risks: China has promised countermeasures to the US chip bill, due to become law around 1 January, but has not said what they will be. US approvals for Samsung and SK Hynix to ship chipmaking tools to their China plants expire today, with no extension reported. In the Gulf, Iran still refuses talks, although rising US stockpiles are keeping oil prices down.</li>
+      <li>Next: Minutes from the Fed’s December meeting come out at 02:00 WIB today. Traders see roughly an 83% to 85% chance of another rate rise in January, so a tough tone on inflation could push yields higher. Japan and South Korea are closed from today and reopen on 4 January.</li>
+    </ul>
+  </section>
+
+  <!-- FEED:START — checks at 12:50, 21:50 and 00:50 WIB add items at the top of this list -->
+  <section class="feed" aria-labelledby="k-feed">
+    <div class="feed-head">
+      <h2 id="k-feed">Since this morning</h2>
+      <span class="stamp">Last updated Thu 31 Dec, 00:51 WIB · Next update 08:00 WIB (morning brief)</span>
+    </div>
+    <p class="how">Newest first. Items marked NEW came in with the latest check. Today's items stay here until the next morning brief, then move to the archive.</p>
+    <ol>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag mid">Medium impact</span><b>US stocks turn lower and head for a third day of losses</b><p>By 00:44 WIB the S&amp;P 500 was down about 0.7% near 7,340, the Dow 0.8% near 50,066 and the Nasdaq 0.8% near 24,740, erasing small early gains; Nvidia and Meta each fell nearly 2%. Worries about AI spending and high Treasury yields are weighing on shares in thin holiday trading, and the Fed minutes at 02:00 WIB could move prices again before the close.</p></div></li>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag mid">Medium impact</span><b>SpaceX falls about 3% on report it used Anthropic’s AI to train Grok</b><p>The New York Times reported that SpaceX engineers covertly used Anthropic’s Claude models to help train the Grok chatbot, and that Anthropic cut off their access. The report added to pressure on technology shares, and it matters for SpaceX because Yahoo Finance says Anthropic accounts for more than a third of its revenue.</p></div></li>
+      <li class="new"><time>Thu<br>00:51</time><div><span class="tag mid">Medium impact</span><b>Official data confirms a surprise rise in US oil stockpiles</b><p>US crude stocks rose by 5 million barrels to 428.3 million in the week to 25 December, while analysts had expected a fall of 2.1 million. The rise was smaller than the 8.5 million in Tuesday’s industry estimate, but it supports the view that supply is ample; cheaper oil helped United, American, Delta and Southwest shares gain more than 2% each.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag mid">Medium impact</span><b>US stocks open little changed as cybersecurity shares rise</b><p>Just after the 21:30 WIB open the Nasdaq was up 0.2% and the S&amp;P 500 0.1%, while the Dow was slightly lower; CrowdStrike and Palo Alto Networks were up about 3% around the open after Google’s code theft. Buyers are cautious before tonight’s Fed minutes, with the 10-year Treasury yield near its highest in almost four weeks at about 5.06% to 5.08%.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag mid">Medium impact</span><b>Oracle to borrow up to $15.7 billion from Broadcom for OpenAI chips, report says</b><p>The Information reported that Oracle would use the loan to buy OpenAI’s custom Jalapeño chips, with the chips as security; the companies have not confirmed it. The deal would support demand for Broadcom’s custom chips, but it adds to worries about how much of the AI build-out relies on debt and on suppliers financing their own customers.</p></div></li>
+      <li><time>Wed<br>21:53</time><div><span class="tag mid">Medium impact</span><b>Asia closes mixed: Japan, Hong Kong and Shanghai rise, Korea falls</b><p>The Nikkei ended its last session of 2026 up 0.5% at 61,060, the Hang Seng rose 1.0% and Shanghai 0.6%, while the Kospi lost 1.2% to 5,178 as memory chip stocks fell. The gap shows that worry about slower memory price rises is hitting Korea hardest, and investors there cannot react to the Fed minutes until trading resumes on 4 January.</p></div></li>
+      <li><time>Wed<br>12:55</time><div><span class="tag mid">Medium impact</span><b>Samsung and SK Hynix fall again, pulling Korean stocks lower</b><p>SK Hynix was down 3.8% and Samsung Electronics 3% in Wednesday trading, leaving the Kospi about 1.6% lower at 5,153, after Tuesday’s chip sell-off in the US. One-year US approvals that let both companies ship chipmaking tools to their China plants also expire on Thursday, and no report of an extension was found.</p></div></li>
+      <li><time>Wed<br>12:55</time><div><span class="tag mid">Medium impact</span><b>Oil falls about 1% as US stockpiles jump, despite Houthi attack claims</b><p>Brent slipped to $88.35 and US crude to $78.08 by 11:20 WIB after industry data showed US crude stocks rose by 8.5 million barrels last week; official figures are due later on Wednesday. Yemen’s Houthis said they hit energy sites in southern Saudi Arabia and a pumping station near the Yanbu export hub, which Saudi Arabia had not confirmed, so supply risk remains even as lower prices ease inflation worries.</p></div></li>
+      <li><time>Wed<br>12:55</time><div><span class="tag mid">Medium impact</span><b>China accuses Taiwan of betraying its own interests over US chip bill</b><p>Beijing’s Taiwan Affairs Office said on Wednesday that Taiwan’s ruling party had put US export rules ahead of the island’s own chip industry, a claim Taipei rejected. China has still announced no concrete countermeasure, but the comments bring Taiwan’s chip supply chain further into the dispute days before the bill becomes law.</p></div></li>
+      <li><time>Wed<br>12:55</time><div><span class="tag mid">Medium impact</span><b>Yen stays weak enough to keep intervention in view</b><p>The dollar traded near 162.7 yen on Wednesday, close to levels last seen before the US and Japan stepped in together to support the yen in late July. A sudden move by Tokyo could jolt Japanese exporters and global bond markets, especially in thin holiday trading.</p></div></li>
+    </ol>
+  </section>
+  <!-- FEED:END -->
+
+  <div class="grid">
+    <main class="stories" aria-label="Top stories">
+      <p class="kicker">Morning brief · top stories, ranked by impact</p>
+      <p class="written">Written Wed 30 Dec, 07:49 WIB. For anything newer, see "Since this morning" above.</p>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 29 Dec</span></p>
+        <h3>Chip stocks drag US shares lower as Micron slides</h3>
+        <p>The Nasdaq fell 0.61% and the S&amp;P 500 0.34%, while the Dow slipped just 0.05%. Micron lost about 4.5%. TrendForce expects contract prices for standard memory chips to rise only 3% to 8% in the first quarter, and investors also worry about competition from China’s CXMT, which the Pentagon is dropping from its military-linked list (Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> Slower price rises would squeeze the profit growth that memory chip shares depend on. The worry has reached Seoul, where the Kospi fell 1.79% in early trading on Wednesday after gaining 1.93% on Tuesday. The S&amp;P 500’s 50-day average also fell below its 200-day average, which some traders read as a warning sign.</p>
+        <div class="who"><span>MU</span><span>SKHY</span><span>000660.KS</span><span>005930.KS</span><span>EWY</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag hi">High impact</span><span class="when">Tue 29 Dec</span></p>
+        <h3>Weak demand for US debt keeps yields above 5%</h3>
+        <p>A $44 billion sale of 7-year Treasury notes drew weak demand, after soft 2-year and 5-year sales on Monday. The 10-year yield was about 5.06%, after touching roughly 5.09% during the day. Trading was thin, and investors are worried about heavy government borrowing early in 2027 (CNBC, Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> Higher yields raise borrowing costs and make growth stocks less attractive. The Fed lifted rates to 4%–4.25% in December, and traders see about an 85% chance of another rise in January. Tonight’s minutes will show how strongly officials back further increases.</p>
+        <div class="who"><span>TLT</span><span>IEF</span><span>QQQ</span><span>XLRE</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Tue 29 Dec</span></p>
+        <h3>China’s answer to the US chip bill is still unknown</h3>
+        <p>The bill, which bans sales of Nvidia’s Blackwell chips to China, is due to become law around 1 January without Trump’s signature. China has threatened countermeasures, and Reuters reports that it is weighing wider rare earth limits, possibly a full ban. No decision has been reported (CNBC, Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> The two countries agreed last week to extend their trade truce to 10 July 2027, and the bill is an early test of it. It is unclear whether China’s pause on its broadest rare earth curbs, which ends on 10 January, was extended too. New limits would hurt manufacturers in the US, Japan, Korea and Taiwan.</p>
+        <div class="who"><span>NVDA</span><span>ASML</span><span>TSM</span><span>MP</span><span>USAR</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Tue 29 Dec</span></p>
+        <h3>Google says an attacker stole code from two Gemini models</h3>
+        <p>Alphabet shares fell between 1% and 1.6% in reports during the day. The attacker used an employee’s login to copy code from two Gemini 4 models on 24 and 25 December. Google found no sign that customer or training data was accessed. Fortinet rose about 2.7% (CNBC, Yahoo Finance).</p>
+        <p class="why"><b>Why it matters:</b> Google has not said whether the attacker took the model weights, the core of an AI model. If they were taken, rivals could copy years of costly work. The theft may also lead companies to spend more on security, which helps cybersecurity stocks.</p>
+        <div class="who"><span>GOOGL</span><span>FTNT</span><span>CRWD</span><span>PANW</span></div>
+      </article>
+
+      <article class="story">
+        <p class="meta"><span class="tag mid">Medium impact</span><span class="when">Tue 29 Dec</span></p>
+        <h3>Oil falls even as Iran claims three tankers hit mines</h3>
+        <p>US crude settled down 1.2% at $78.93 and Brent down 0.87% at $89.37, after both had risen more than 1%. Iran’s Revolutionary Guard said three tankers struck mines in the Strait of Hormuz; no independent confirmation was found, and the US has disputed similar claims before (CNBC).</p>
+        <p class="why"><b>Why it matters:</b> Traders are not pricing in a new supply shock, which helps contain inflation. But Brent is still up nearly 50% this year and Iran refuses talks while US sanctions and the naval blockade remain. Japan and Korea rely heavily on Gulf oil, so a longer disruption would hit them hard.</p>
+        <div class="who"><span>USO</span><span>XLE</span><span>EWJ</span><span>EWY</span></div>
+      </article>
+    </main>
+
+    <aside class="rail">
+
+      <section aria-labelledby="k-cal">
+        <h2 id="k-cal">Coming up</h2>
+        <p class="note">All times Jakarta (WIB).</p>
+        <ul class="cal">
+          <li><time>Wed 30 Dec<br>21:30</time><div><b>US stocks open</b><span>Watch memory chip stocks after Tuesday’s fall.</span></div></li>
+          <li><time>Thu 31 Dec<br>02:00</time><div><b>Fed minutes</b><span>From the December meeting, when rates were raised by 0.25 points.</span></div></li>
+          <li><time>Thu 31 Dec</time><div><b>China official factory survey (PMI)</b><span>An early look at how China’s economy ended the year.</span></div></li>
+          <li><time>Thu 31 Dec<br>evening</time><div><b>US weekly jobless claims</b><span>Forecast near 190,000, from 181,000. Cyberattacks on state systems may distort the figure.</span></div></li>
+          <li><time>Fri 1 Jan</time><div><b>US markets closed; chip bill due to become law</b><span>New Year’s Day.</span></div></li>
+          <li><time>Sun 10 Jan</time><div><b>China’s pause on its broadest rare earth curbs ends</b><span>No report of an extension was found, although the wider trade truce now runs to 10 July.</span></div></li>
+          <li><time>27 Jan</time><div><b>Fed rate decision</b><span>Traders see about an 85% chance of another rise.</span></div></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Past days: <a href="https://finance-news.aditihs1404.workers.dev/briefs/" target="_blank" rel="noopener">archive of earlier editions</a>.</span>
+    <span>Sources: CNBC and Yahoo Finance. These summaries are for your own reading, not buy or sell advice. Figures marked ≈ are approximate.</span>
+    <ul>
+      <li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html" target="_blank" rel="noopener">Yahoo Finance: How major US stock indexes fared Tuesday 12/29/2026</a></li>
+      <li><a href="https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html" target="_blank" rel="noopener">Yahoo Finance: Dow, S&amp;P 500, Nasdaq decline as Micron leads chip stocks lower</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-234008795.html" target="_blank" rel="noopener">Yahoo Finance: Nasdaq slides as Micron leads tech sell-off and Treasury yields rise</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stock futures flat as Santa rally wavers, traders brace for Fed minutes</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC: S&amp;P 500 books back-to-back losses as long-dated Treasury yields climb</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/trendforce-sees-memory-price-gains-203942757.html" target="_blank" rel="noopener">Yahoo Finance: TrendForce sees memory price gains slowing to 3%–8%</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html" target="_blank" rel="noopener">CNBC: 10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes</a></li>
+      <li><a href="https://finance.yahoo.com/economy/policy/articles/fomc-minutes-key-events-watch-181618372.html" target="_blank" rel="noopener">Yahoo Finance: FOMC minutes and key events to watch</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html" target="_blank" rel="noopener">CNBC: Tougher US chip curbs put trade truce to test</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html" target="_blank" rel="noopener">CNBC: US, China extend trade truce by six months</a></li>
+      <li><a href="https://finance.yahoo.com/energy/articles/exclusive-china-weighs-broader-rare-083943847.html" target="_blank" rel="noopener">Yahoo Finance: China weighs broader rare earth export curbs</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">CNBC: Google says attacker stole code of Gemini AI models</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/stocks-moving-the-most-today-live-updates.html" target="_blank" rel="noopener">CNBC: Stocks making the biggest moves Tuesday</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html" target="_blank" rel="noopener">CNBC: Oil prices dip despite Gulf tanker attacks</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html" target="_blank" rel="noopener">CNBC: Trump says US has “total control” of Hormuz</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/29/gold-price-today-metals-federal-reserve.html" target="_blank" rel="noopener">CNBC: Gold falls as dollar firms, traders eye Fed minutes</a></li>
+      <li><a href="https://www.cnbc.com/select/the-price-of-gold-today-dec-29-2026/" target="_blank" rel="noopener">CNBC: The price of gold today, 29 December</a></li>
+    </ul>
+  </footer>
+</div>
+
+</body>
+</html>
